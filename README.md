@@ -6,10 +6,10 @@ About 1,000 lines of Java organised into six packages.
 
 ## Features
 
-- **Patient portal** — register, log in, book an appointment, receive a queue token and view prescriptions.
-- **Doctor portal** — register, log in, see the day's patient queue and issue prescriptions.
-- **Administration** — view registered doctors and patients, admit and discharge in-patients, and check ward occupancy.
-- **Token queue** — appointments are served strictly in the order tokens were issued.
+- **Patient portal** — register, log in, see which doctors are available on a date, book an appointment (you join that doctor's queue and get a token), and view your prescriptions.
+- **Doctor portal** — register, log in, check in for the day, see the waiting queue, consult the next patient, write prescriptions, admit patients to a bed and discharge them, and check out.
+- **Administration** — list, search and remove patients and doctors.
+- **Token queue** — each doctor sees patients strictly in the order their appointments were booked.
 
 ## Design
 
@@ -37,6 +37,16 @@ java main_system.HospitalManagement
 ```
 
 A detailed walkthrough of every menu is in the [project README](Hospital-mangement/Hospital_mangemnet_system-main/README.md).
+
+## Tests
+
+```bash
+bash tests/scenario.sh
+```
+
+The test compiles the system and drives every portal through the console menus — a doctor registers and checks
+in, a patient books them, the doctor consults, prescribes, admits and discharges, and the admin lists everyone — and
+checks the output of each step. CI runs it on Java 17 and 21 for every pull request.
 
 ## Limitations
 

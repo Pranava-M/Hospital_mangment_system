@@ -1,5 +1,6 @@
 package appointments;
 
+import main_system.HospitalManagement;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -67,7 +68,7 @@ public class AppointmentHandling {
             return;
         }
         
-        Scanner scanner = new Scanner(System.in);
+        Scanner scanner = HospitalManagement.scanner;
         patientQueues.add(new PatientQueue(doctorName));
         System.out.print("Enter Date: ");
         String date = scanner.next();
@@ -99,7 +100,7 @@ public class AppointmentHandling {
     }
     
     public static void checkOutDoctor(String doctorName) {
-        Scanner scanner = new Scanner(System.in);
+        Scanner scanner = HospitalManagement.scanner;
         System.out.print("Enter date: ");
         String date = scanner.next();
         

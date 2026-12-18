@@ -1,5 +1,6 @@
 package patient_account;
 
+import main_system.HospitalManagement;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -22,7 +23,7 @@ public class PatientAccount {
     public void patientMenu() {
         int choice = 0;
         while(choice != 5) {
-            Scanner scanner = new Scanner(System.in);
+            Scanner scanner = HospitalManagement.scanner;
             System.out.println("\nPatient Menu");
             System.out.println("---------------");
             System.out.println("1. Get Doctor's Appointment");
@@ -31,7 +32,7 @@ public class PatientAccount {
             System.out.println("4. Medicine from Pharmacy");
             System.out.println("5. Logout");
             System.out.print("Enter your choice: ");
-            choice = scanner.nextInt();
+            choice = HospitalManagement.readInt();
             
             switch(choice) {
                 case 1: this.getAppointment();
@@ -50,7 +51,7 @@ public class PatientAccount {
     }
     
     public String viewAvailableDoctors() {
-        Scanner scanner = new Scanner(System.in);
+        Scanner scanner = HospitalManagement.scanner;
         System.out.print("Enter the date: ");
         String date = scanner.next();
         
@@ -75,7 +76,7 @@ public class PatientAccount {
             return;
         }
         
-        Scanner scanner = new Scanner(System.in);
+        Scanner scanner = HospitalManagement.scanner;
         System.out.print("Enter the doctor's name: ");
         String doctorName = scanner.next();
         
@@ -96,7 +97,7 @@ public class PatientAccount {
     }
     
     public void getMedicine() {
-        Scanner scanner = new Scanner(System.in);
+        Scanner scanner = HospitalManagement.scanner;
         System.out.print("Enter date of prescription: ");
         String date = scanner.next();
         

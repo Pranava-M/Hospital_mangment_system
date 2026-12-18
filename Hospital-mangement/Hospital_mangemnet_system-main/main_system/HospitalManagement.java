@@ -7,8 +7,23 @@ import in_patient_management.BedManagement;
 
 public class HospitalManagement {
     public static BedManagement bedManagement = new BedManagement();
-    private static AuthenticationSystem authSystem;
-    private static Scanner scanner = new Scanner(System.in);
+    private static AuthenticationSystem patientAuth;
+    private static AuthenticationSystem doctorAuth;
+
+    /** The one Scanner on System.in. Every menu shares it: separate Scanners each buffer input and lose keystrokes. */
+    public static final Scanner scanner = new Scanner(System.in);
+
+    /** Reads a menu choice, asking again instead of crashing when the input is not a number. */
+    public static int readInt() {
+        while (!scanner.hasNextInt()) {
+            if (!scanner.hasNext()) {
+                throw new java.util.NoSuchElementException("No more input");
+            }
+            System.out.print("Please enter a number: ");
+            scanner.next();
+        }
+        return scanner.nextInt();
+    }
 
     public static void main(String[] args) {
         initializeSystem();
@@ -25,7 +40,7 @@ public class HospitalManagement {
             System.out.println("3. Admin Functions");
             System.out.println("4. Exit");
             System.out.print("Enter your choice: ");
-            choice = scanner.nextInt();
+            choice = readInt();
 
             switch (choice) {
                 case 1:
@@ -55,7 +70,7 @@ public class HospitalManagement {
             System.out.println("2. Register");
             System.out.println("3. Back");
             System.out.print("Enter your choice: ");
-            choice = scanner.nextInt();
+            choice = readInt();
 
             switch (choice) {
                 case 1:
@@ -63,7 +78,7 @@ public class HospitalManagement {
                     String pid = scanner.next();
                     System.out.print("Enter Password: ");
                     String ppwd = scanner.next();
-                    authSystem.loginManager(pid, ppwd);
+                    patientAuth.loginManager(pid, ppwd);
                     break;
                 case 2:
                     System.out.print("Enter Patient ID: ");
@@ -72,7 +87,7 @@ public class HospitalManagement {
                     String rname = scanner.next();
                     System.out.print("Enter Password: ");
                     String rpwd = scanner.next();
-                    authSystem.newRegistrationManager(rid, rname, rpwd);
+                    patientAuth.newRegistrationManager(rid, rname, rpwd);
                     break;
                 case 3:
                     break;
@@ -91,7 +106,7 @@ public class HospitalManagement {
             System.out.println("2. Register");
             System.out.println("3. Back");
             System.out.print("Enter your choice: ");
-            choice = scanner.nextInt();
+            choice = readInt();
 
             switch (choice) {
                 case 1:
@@ -99,7 +114,7 @@ public class HospitalManagement {
                     String did = scanner.next();
                     System.out.print("Enter Password: ");
                     String dpwd = scanner.next();
-                    authSystem.loginManager(did, dpwd);
+                    doctorAuth.loginManager(did, dpwd);
                     break;
                 case 2:
                     System.out.print("Enter Doctor ID: ");
@@ -108,7 +123,7 @@ public class HospitalManagement {
                     String drname = scanner.next();
                     System.out.print("Enter Password: ");
                     String drpwd = scanner.next();
-                    authSystem.newRegistrationManager(drid, drname, drpwd);
+                    doctorAuth.newRegistrationManager(drid, drname, drpwd);
                     break;
                 case 3:
                     break;
@@ -131,7 +146,7 @@ public class HospitalManagement {
             System.out.println("6. Remove Doctor");
             System.out.println("7. Back");
             System.out.print("Enter your choice: ");
-            choice = scanner.nextInt();
+            choice = readInt();
 
             switch (choice) {
                 case 1:
@@ -169,6 +184,7 @@ public class HospitalManagement {
     }
 
     private static void initializeSystem() {
-        authSystem = new AuthenticationSystem(new PatientManagement());
+        patientAuth = new AuthenticationSystem(new PatientManagement());
+        doctorAuth = new AuthenticationSystem(new DoctorManagement());
     }
 }
