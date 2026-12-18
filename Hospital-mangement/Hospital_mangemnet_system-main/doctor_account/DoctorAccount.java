@@ -26,7 +26,7 @@ public class DoctorAccount {
     public void doctorMenu() {
         int choice = 0;
         while(choice != 9) {
-            Scanner scanner = new Scanner(System.in);
+            Scanner scanner = HospitalManagement.scanner;
             System.out.println("\nDoctor Menu");
             System.out.println("---------------");
             System.out.println("1. Check-in");
@@ -39,7 +39,7 @@ public class DoctorAccount {
             System.out.println("8. Check-out");
             System.out.println("9. Logout");
             System.out.print("Enter your choice: ");
-            choice = scanner.nextInt();
+            choice = HospitalManagement.readInt();
             
             switch(choice) {
                 case 1: AppointmentHandling.doctorCheckIn(doctor.getName());
@@ -89,7 +89,7 @@ public class DoctorAccount {
     }
     
     public void writePrescriptionForPatient() {
-        Scanner scanner = new Scanner(System.in);
+        Scanner scanner = HospitalManagement.scanner;
         System.out.print("Enter patientID: ");
         String patientID = scanner.next();
         System.out.print("Enter date: ");
@@ -114,14 +114,14 @@ public class DoctorAccount {
     }
     
     public void admittingPatient() {
-        Scanner scanner = new Scanner(System.in);
+        Scanner scanner = HospitalManagement.scanner;
         System.out.print("Enter patientID: ");
         String patientID = scanner.next();
         HospitalManagement.bedManagement.admitPatient(patientID);
     }
     
     public void dischargingPatient() {
-        Scanner scanner = new Scanner(System.in);
+        Scanner scanner = HospitalManagement.scanner;
         System.out.print("Enter patientID: ");
         String patientID = scanner.next();
         HospitalManagement.bedManagement.dischargePatient(patientID);
